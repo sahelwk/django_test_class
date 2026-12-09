@@ -1,0 +1,18 @@
+body {
+  background-color: #f5f7fb;
+  font-family: Arial, sans-serif;
+}
+
+.dashboard-card {
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+}
+
+.dashboard-card h2 {
+  font-weight: 700;
+  color: #0d6efd;
+}

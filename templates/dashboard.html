@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Clinic Management{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h2>Clinic Dashboard</h2>
+        <p class="text-muted">Welcome to Clinic Management System</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Patients</h6>
+                    <h2>{{ total_patients }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Doctors</h6>
+                    <h2>{{ total_doctors }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Appointments Today</h6>
+                    <h2>{{ total_appointments }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl-3">
+            <div class="card dashboard-card border-0 shadow-sm">
+                <div class="card-body">
+                    <h6 class="text-muted">Total Revenue</h6>
+                    <h2>{{ total_revenue }} AFN</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card border-0 shadow-sm mt-4">
+        <div class="card-body">
+            <h5>Welcome</h5>
+            <p class="mb-0">
+                Your Clinic Management System is ready.
+                You can manage patients, doctors, appointments,
+                medical records, billing and pharmacy.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
