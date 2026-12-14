@@ -13,15 +13,18 @@
     </div>
 
     <div class="row g-4">
-
+<!-- now when i click go to current patients list  -->
         <div class="col-md-6 col-xl-3">
-            <div class="card dashboard-card border-0 shadow-sm">
-                <div class="card-body">
-                    <h6 class="text-muted">Total Patients</h6>
-                    <h2>{{ total_patients }}</h2>
+            <a href="{% url 'patient_list' %}" class="text-decoration-none">
+                <div class="card dashboard-card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-muted">Total Patients</h6>
+                        <h2>{{ patient_count }}</h2>
+                    </div>
                 </div>
+            </a>
             </div>
-        </div>
+
 
         <div class="col-md-6 col-xl-3">
             <div class="card dashboard-card border-0 shadow-sm">

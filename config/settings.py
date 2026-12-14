@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     "core",
+    "patients.apps.PatientsConfig",
 ]
 
 MIDDLEWARE = [
@@ -108,6 +109,7 @@ DATABASES = {
         "PORT": "3306",
         "OPTIONS": {
             "charset": "utf8mb4",
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
         },
     }
 }

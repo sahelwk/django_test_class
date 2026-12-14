@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients</title>
+</head>
+<body>
+
+    <h1>Patients List</h1>
+<a href = "{% url 'core:dashboard' %}">Go to Dashboard</a>
+<a href = "{% url 'patient_create' %}">create patient</a>
+
+
+    <table border="1" cellpadding="10">
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for patient in patients %}
+
+        <tr>
+            <td>{{ patient.id }}</td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.age }}</td>
+            <td>{{ patient.gender }}</td>
+            <td>{{ patient.phone }}</td>
+            <td>
+                <a href="{% url 'patient_edit' patient.id %}">Edit</a>
+                <form method="POST" action="{% url 'delete_patient' patient.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" onclick="return confirm('Delete this patient?');">Delete</button>
+                </form>
+            </td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="6">No Patients Found</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

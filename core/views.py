@@ -2,9 +2,12 @@ from django.shortcuts import render
 
 from core.models import TodoItem
 
+from patients.models import Patient 
 
 def dashboard(request):
+    patient_count = Patient.objects.all().count()
     context = {
+        "patient_count": patient_count,
         "total_patients": 1250,
         "total_doctors": 18,
         "total_appointments": 86,

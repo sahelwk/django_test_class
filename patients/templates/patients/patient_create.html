@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if patient %}Edit Patient{% else %}Create Patient{% endif %}</title>
+</head>
+<body>
+
+    <h1>{% if patient %}Edit Patient{% else %}Create New Patient{% endif %}</h1>
+
+    <a href="{% url 'patient_list' %}">
+        Back to Patients
+    </a>
+
+    <hr>
+
+    <form method="POST" action="{% if patient %}{% url 'update_patient' patient.id %}{% else %}{% url 'store_patient' %}{% endif %}">
+
+        {% csrf_token %}
+
+        <div>
+            <label>Patient Name:</label>
+            <input type="text" name="name" value="{{ patient.name|default:'' }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Age:</label>
+            <input type="number" name="age" min="0" value="{{ patient.age|default:'' }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Gender:</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male" {% if patient.gender == "Male" %}selected{% endif %}>Male</option>
+                <option value="Female" {% if patient.gender == "Female" %}selected{% endif %}>Female</option>
+            </select>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Phone:</label>
+            <input type="text" name="phone" value="{{ patient.phone|default:'' }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Address:</label>
+            <textarea name="address" required>{{ patient.address|default:'' }}</textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">{% if patient %}Update Patient{% else %}Save Patient{% endif %}</button>
+
+    </form>
+
+</body>
+</html>
